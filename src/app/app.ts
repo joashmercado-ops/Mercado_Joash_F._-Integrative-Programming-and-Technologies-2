@@ -1,12 +1,40 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  
 })
 export class App {
-  protected readonly title = signal('Integrative-Programming-and-Technologies-2');
+
+ 
+  isLoggedIn: boolean = false;
+
+  
+  username: string = '';
+  password: string = '';
+  errorMessage: string = '';
+
+ 
+  login() {
+    if (this.username === 'admin' && this.password === '1234') {
+      this.isLoggedIn = true;
+      this.errorMessage = '';
+    } else {
+      this.errorMessage = 'Invalid username or password';
+    }
+  }
+
+  
+  logout() {
+    this.isLoggedIn = false;
+    this.username = '';
+    this.password = '';
+    this.errorMessage = '';
+  }
+
 }
